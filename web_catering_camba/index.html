@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catering Tradicional Camba — Eventos, Cotizador y Gestión</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- =====================================================================
+     VISTA CLIENTE
+     ===================================================================== -->
+<div id="clientView">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>📍 Santa Cruz de la Sierra, Bolivia · <strong>Registro SENASAG & Alcaldía</strong> · Facturación Legal</span>
+      <span>📲 WhatsApp <strong id="topWhatsapp">+591 7600-2026</strong> · Cupón demo: <strong>CAMBA10</strong> (10% dcto.)</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <div class="brand-mark">CC</div>
+        <div>
+          <div class="brand-name">Catering Tradicional Camba</div>
+          <div class="brand-sub">Eventos formales · Cadena térmica &amp; Retorno</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#paquetes">Paquetes</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#documentacion">Documentación</a>
+        <a href="#finanzas-publicas">Finanzas</a>
+        <a href="#equipo">Equipo</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" onclick="openTrackModal()">🔎 Mis Pedidos</button>
+        <button class="btn btn-terra btn-sm cart-btn" onclick="openCart()">
+          🛒 Carrito <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="openAdminLogin()">🔒 Admin</button>
+        <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag">✦ Gastronomía Cruceña Formal · Temporada 2026–2027</div>
+        <h1>Auténtico sabor <span>Camba</span> para tus eventos formales</h1>
+        <p>
+          Servicio integral llave en mano para bodas, graduaciones y eventos corporativos en Santa Cruz
+          de la Sierra. Transporte en furgón isotérmico, rutas GPS, inocuidad garantizada, facturación
+          legal y logística inversa sin descartables de plastoformo.
+        </p>
+        <div class="hero-cta">
+          <a href="#paquetes" class="btn btn-gold btn-lg">Ver Paquetes y Comprar</a>
+          <a href="#cotizador" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.4)">🧮 Cotizar Evento</a>
+          <a href="#documentacion" class="btn btn-ghost btn-lg" style="color:var(--light-txt)">📚 Ver Documentación</a>
+        </div>
+        <div class="hero-trust">
+          <span>✔ Registro SENASAG / Alcaldía</span>
+          <span>✔ Cadena térmica &gt;30 °C</span>
+          <span>✔ Respuesta digital &lt;30 min</span>
+          <span>✔ Retorno de menaje incluido</span>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <h3>Indicadores del Proyecto (Base Anual)</h3>
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <small>Ventas Proyectadas</small>
+            <strong>Bs 985.427</strong>
+          </div>
+          <div class="hero-kpi">
+            <small>Utilidad Operativa</small>
+            <strong>Bs 375.688</strong>
+          </div>
+          <div class="hero-kpi gold">
+            <small>Relación B/C</small>
+            <strong>1,62 ✓</strong>
+          </div>
+          <div class="hero-kpi">
+            <small>Hallazgos FODA</small>
+            <strong>30 / 19 Estr.</strong>
+          </div>
+        </div>
+        <div class="hero-note">
+          <strong>Política de reserva activa:</strong> Anticipo del <span id="heroDepositPct">30%</span> al confirmar fecha.
+          Máximo <span id="heroMaxEvents">2</span> eventos simultáneos por franja horaria para garantizar puntualidad crítica.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DIFERENCIADORES -->
+  <div class="container">
+    <div class="diff-strip">
+      <div class="diff-card">
+        <div class="diff-ico">🛡️</div>
+        <div><h4>Formalidad Legal</h4><p>SENASAG, Alcaldía, licencia vigente, manuales y factura.</p></div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico">🚚</div>
+        <div><h4>Furgón Isotérmico</h4><p>Cadena de frío y calor ante temperaturas de más de 30 °C.</p></div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico">📍</div>
+        <div><h4>Rutas por GPS</h4><p>Ventanas horarias por anillos de Santa Cruz (±30 min).</p></div>
+      </div>
+      <div class="diff-card">
+        <div class="diff-ico">♻️</div>
+        <div><h4>Logística Inversa</h4><p>Recogida y lavado de ollas, termos y vajilla sin plastoformo.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAQUETES -->
+  <section class="section" id="paquetes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Catálogo Comercial</span>
+          <h2 class="section-title">Paquetes de Catering y Servicios Adicionales</h2>
+          <p class="section-sub">
+            Elige tus paquetes, personaliza el plato fuerte y la cantidad de invitados, y agrégalos al carrito.
+            Precios referenciales en bolivianos (Bs) con transporte isotérmico incluido.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chip-group" id="pkgFilters">
+          <button class="chip active" data-cat="todos">Todos (8)</button>
+          <button class="chip" data-cat="desayuno">Desayunos (3)</button>
+          <button class="chip" data-cat="almuerzo">Almuerzos-Bufet (3)</button>
+          <button class="chip" data-cat="adicional">Adicionales (2)</button>
+        </div>
+        <input type="search" id="pkgSearch" class="search-input" placeholder="Buscar majadito, keperí, cuñapé..." />
+      </div>
+
+      <div class="pkg-grid" id="pkgGrid"></div>
+    </div>
+  </section>
+
+  <!-- COTIZADOR INTERACTIVO -->
+  <section class="section section-alt" id="cotizador">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Respuesta en Tiempo Real</span>
+          <h2 class="section-title">Cotizador Inteligente para tu Evento</h2>
+          <p class="section-sub">
+            Calcula al instante el presupuesto estimado según el paquete, número de invitados y servicios adicionales.
+            También puedes cargar el resultado directo al carrito.
+          </p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="card">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="calcPkg">Paquete principal</label>
+              <select id="calcPkg" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="calcGuests">Número de invitados</label>
+              <input type="number" id="calcGuests" class="form-control" min="20" max="500" value="70" />
+            </div>
+            <div class="form-group">
+              <label for="calcEventType">Tipo de evento</label>
+              <select id="calcEventType" class="form-control">
+                <option>Boda</option>
+                <option>Graduación</option>
+                <option>Corporativo</option>
+                <option>Familiar</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><input type="checkbox" id="calcMenaje" /> Agregar Pack Menaje + Logística Inversa (Bs 2.000)</label>
+            </div>
+            <div class="form-group">
+              <label><input type="checkbox" id="calcPersonal" /> Agregar Pack Personal en Sitio 6–8 h (Bs 2.400)</label>
+            </div>
+            <div class="form-group full">
+              <label for="calcPromo">Cupón promocional (opcional — usa <strong>CAMBA10</strong>)</label>
+              <input type="text" id="calcPromo" class="form-control" placeholder="Ej. CAMBA10" />
+            </div>
+          </div>
+          <div style="margin-top:16px;padding:12px;background:var(--gold-soft);border-radius:10px;font-size:12.5px;color:var(--green-dark)">
+            💡 <strong>Tip de planificación:</strong> Los costos operativos variables de referencia para un evento de 60–70 personas son
+            <strong>Bs <span id="calcOpRef">788,00</span></strong> (diésel, gas, limpieza, 2 garzones y asistente de montaje).
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div>
+            <small style="color:var(--gold);font-weight:800;letter-spacing:0.08em;text-transform:uppercase">Resumen de Cotización</small>
+            <h3 id="calcTitle" style="font-size:19px;margin:6px 0 14px">Almuerzo 2 · Fiesta Camba</h3>
+            <div class="calc-line"><span>Paquete (<span id="calcQtyLbl">70</span> inv.)</span><strong id="calcFoodTotal">Bs 0,00</strong></div>
+            <div class="calc-line"><span>Servicios adicionales</span><strong id="calcAddTotal">Bs 0,00</strong></div>
+            <div class="calc-line"><span>Descuento promocional</span><strong id="calcDiscTotal">Bs 0,00</strong></div>
+            <div class="calc-line"><span>Anticipo para reservar (<span id="calcDepPct">30%</span>)</span><strong id="calcDepAmt" style="color:var(--gold)">Bs 0,00</strong></div>
+            <div class="calc-total" id="calcGrandTotal">Bs 0,00</div>
+            <small style="color:var(--light-txt)">Costo variable estimado comida + op.: <span id="calcVarEst">Bs 0,00</span></small>
+          </div>
+          <div style="display:grid;gap:8px;margin-top:18px">
+            <button class="btn btn-gold btn-block" onclick="addQuoteToCart()">🛒 Agregar esta cotización al carrito</button>
+            <button class="btn btn-outline btn-block" style="color:#fff;border-color:rgba(255,255,255,0.35)" onclick="openCart()">Ir a pagar / confirmar reserva</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTACIÓN COMPLETA DEL PROYECTO -->
+  <section class="section" id="documentacion">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Repositorio Integral</span>
+          <h2 class="section-title">Toda la Documentación Estratégica del Proyecto</h2>
+          <p class="section-sub">
+            Explora de forma interactiva los documentos entregados: Canvas, PESTA, 5 Fuerzas de Porter,
+            Cadena de Valor, los 30 descubrimientos, Matriz FODA, las 19 estrategias y la hoja de ruta a 12 meses.
+          </p>
+        </div>
+      </div>
+
+      <div class="tabs-nav" id="docTabs">
+        <button class="tab-btn active" data-tab="resumen">📁 Documentos y Descargas</button>
+        <button class="tab-btn" data-tab="canvas">🧩 Business Model Canvas</button>
+        <button class="tab-btn" data-tab="pesta">🌍 PESTA &amp; 5 Fuerzas Porter</button>
+        <button class="tab-btn" data-tab="hallazgos">🔎 30 Hallazgos Maestros</button>
+        <button class="tab-btn" data-tab="foda">🎯 Matriz FODA &amp; 19 Estrategias</button>
+        <button class="tab-btn" data-tab="roadmap">🗺️ Hoja de Ruta 12 Meses</button>
+      </div>
+
+      <div id="docTabContent"></div>
+    </div>
+  </section>
+
+  <!-- FINANZAS PÚBLICAS -->
+  <section class="section section-alt" id="finanzas-publicas">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Transparencia y Viabilidad</span>
+          <h2 class="section-title">Flujo de Caja, Costos y Relación Beneficio / Costo</h2>
+          <p class="section-sub">
+            Datos consolidados del presupuesto anual de ventas (Bs 985.427,00), costos variables (Bs 413.739,00),
+            gastos fijos (Bs 196.000,00) y flujo neto operativo (Bs 375.688,00).
+          </p>
+        </div>
+      </div>
+
+      <div class="charts-2" style="margin-bottom:20px">
+        <div class="chart-card">
+          <h4>Flujo de Caja Operativo Mensual y Acumulado (Año 1)</h4>
+          <div class="chart-wrap"><canvas id="pubCashflowChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h4>Cascada Financiera Anual (en Bs)</h4>
+          <div class="chart-wrap"><canvas id="pubWaterfallChart"></canvas></div>
+        </div>
+      </div>
+
+      <div id="pubFinTables"></div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="section" id="equipo">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Respaldo Académico</span>
+          <h2 class="section-title">Universidad Privada Domingo Savio · Facultad de Ingeniería</h2>
+          <p class="section-sub">Materia: Emprendedurismo · Docente: Ing. Hugo Arnaldo Guzmán Centellas · Santa Cruz - Bolivia, 2026.</p>
+        </div>
+      </div>
+      <div id="teamGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Catering Tradicional Camba</h4>
+          <p>Servicio integral de delivery catering para bodas, graduaciones y eventos corporativos en Santa Cruz de la Sierra, Bolivia.</p>
+          <p style="margin-top:8px"><span class="pill pill-gold">B/C = 1,62 · Proyecto Rentable</span></p>
+        </div>
+        <div>
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#paquetes">Paquetes y Precios</a></li>
+            <li><a href="#cotizador">Cotizador Rápido</a></li>
+            <li><a href="#documentacion">Documentación FODA</a></li>
+            <li><a href="#finanzas-publicas">Flujo de Caja</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto</h4>
+          <ul id="footerContact"></ul>
+        </div>
+        <div>
+          <h4>Administración</h4>
+          <p>Gestiona pedidos, precios, costos de diésel, flujo de caja y estrategias desde el panel ejecutivo.</p>
+          <button class="btn btn-gold btn-sm" style="margin-top:10px" onclick="openAdminLogin()">Abrir Panel Admin</button>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <span>© 2026 Catering Tradicional Camba · UPDS · Emprendedurismo</span>
+        <span>Aplicación web 100% HTML5, CSS3 y JavaScript</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- =====================================================================
+     VISTA PANEL ADMINISTRADOR
+     ===================================================================== -->
+<div id="adminView" class="admin-shell hidden">
+  <aside class="admin-side">
+    <div class="admin-brand">
+      <div class="brand-mark" style="width:36px;height:36px;font-size:16px">CC</div>
+      <div>
+        <strong>Admin Catering</strong>
+        <small>Panel Ejecutivo</small>
+      </div>
+    </div>
+    <nav class="admin-nav" id="adminNav">
+      <button data-sec="dashboard" class="active">📊 Dashboard Ejecutivo</button>
+      <button data-sec="orders">📦 Pedidos y Agenda</button>
+      <button data-sec="customers">👥 Clientes (CRM)</button>
+      <button data-sec="catalog">🍽️ Catálogo y Precios</button>
+      <button data-sec="costs">⛽ Costos &amp; Sensibilidad</button>
+      <button data-sec="finance">💰 Finanzas &amp; Flujo Caja</button>
+      <button data-sec="foda">🎯 FODA &amp; 19 Estrategias</button>
+      <button data-sec="canvas">🧩 Canvas &amp; Hoja de Ruta</button>
+      <button data-sec="settings">⚙️ Configuración</button>
+    </nav>
+    <div class="admin-side-foot">
+      <button class="btn btn-gold btn-sm btn-block" onclick="exitAdminToClient()">← Vista Cliente</button>
+      <button class="btn btn-outline btn-sm btn-block" style="color:#fff;border-color:rgba(255,255,255,0.25)" onclick="logoutAdmin()">Cerrar Sesión</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-top">
+      <h2 id="adminTitle">Dashboard Ejecutivo</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="pill pill-green" id="adminLiveStatus">● Sistema Activo</span>
+        <button class="btn btn-outline btn-sm" onclick="exportOrdersCSV()">⬇ Exportar Pedidos CSV</button>
+        <button class="btn btn-terra btn-sm" onclick="openNewOrderModal()">+ Nuevo Pedido Manual</button>
+      </div>
+    </div>
+    <div class="admin-content" id="adminContent"></div>
+  </main>
+</div>
+
+<!-- =====================================================================
+     CARRITO DRAWER
+     ===================================================================== -->
+<div id="cartOverlay" class="drawer-overlay hidden" onclick="if(event.target===this) closeCart()">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3>🛒 Tu Carrito de Catering</h3>
+      <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     MODAL GENÉRICO / CHECKOUT / SEGUIMIENTO / LOGIN ADMIN
+     ===================================================================== -->
+<div id="modalOverlay" class="overlay hidden" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot hidden" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastBox"></div>
+
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

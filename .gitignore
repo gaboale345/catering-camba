@@ -1,0 +1,12 @@
+# Office temporary lock files
+~$*
+*.tmp
+
+# External cloned skill repository
+apa-7ma-skill/
+
+# OS & editor files
+Thumbs.db
+.DS_Store
+desktop.ini
+*.log
